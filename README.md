@@ -7,9 +7,11 @@ You type a question. A local AI model decides whether it is a **coding**, **math
 | File | What it does |
 | --- | --- |
 | `router.py` | Picks an assistant and answers the question |
+| `app.py` | A chat page in the browser that uses the router |
 | `test_router.py` | Scores the router against a list of questions |
 | `questions.csv` | 34 test questions with the expected assistant, used while improving the router |
 | `holdout.csv` | 10 extra questions that were not looked at while improving |
+| `requirements.txt` | The Python packages the project needs |
 
 ## How to run it
 
@@ -17,11 +19,15 @@ You type a question. A local AI model decides whether it is a **coding**, **math
    ```
    ollama pull llama3.2
    ```
-2. Install the Python package:
+2. Install the Python packages:
    ```
-   pip install ollama
+   pip install -r requirements.txt
    ```
-3. Ask a question:
+3. Open the chat page in your browser:
+   ```
+   streamlit run app.py
+   ```
+   Or ask one question in the terminal:
    ```
    python router.py
    ```
@@ -34,6 +40,8 @@ You type a question. A local AI model decides whether it is a **coding**, **math
 ## How it works
 
 Each assistant has a short role description. To route a question, the model is shown all three descriptions and asked to reply with exactly one word: coding, maths or study. If the reply contains none of those words, the router returns `unsure`. The chosen assistant's description is then put in front of the question to produce the answer.
+
+The chat page shows which assistant answered each question. Answers appear word by word as the model writes them, and the assistant is given the earlier messages, so follow-up questions work. The sidebar can skip the router and send a question straight to one assistant, which is useful when the router picks wrongly.
 
 Some test questions overlap two subjects on purpose, for example "Write a Python function that solves a quadratic equation" (coding, because the person wants code) and "How should I practise for my coding exam next week?" (study, because the person wants revision advice).
 
@@ -52,7 +60,7 @@ By subject:
 | maths | 8/11 | 10/11 | 2/4 |
 | study | 9/11 | 9/11 | 3/3 |
 
-Each score comes from a single run. The model does not always give the same reply to the same question, so a score could move by a question or two on another run.
+These scores measure the routing step only, not how good the answers are. Each score comes from a single run. The model does not always give the same reply to the same question, so a score could move by a question or two on another run.
 
 ### What went wrong in the first version
 
