@@ -17,6 +17,7 @@ def route(question):
     roles = "\n".join(f"{name}: {role}" for name, role in ASSISTANTS.items())
     choice = ask(f"{roles}\n\nWhich assistant should answer this? "
                  f"Reply with its name only.\nQuestion: {question}")
+    print("Model said:", choice)
     for name in ASSISTANTS:
         if name in choice.lower():
             return name
